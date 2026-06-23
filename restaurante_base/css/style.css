@@ -1,0 +1,401 @@
+/* Variables */
+:root {
+  --color-primario:    #2C3E50;
+  --color-secundario:  #E67E22;
+  --color-fondo:       #FAF8F5;
+  --color-texto:       #333333;
+  --color-claro:       #FFFFFF;
+  --color-muted:       #7F8C8D;
+  --color-borde:       #E0D9D0;
+  --color-reserva-vip: #FFF3CD;
+  --color-error:       #C0392B;
+
+  --fuente-titulo: 'Playfair Display', serif;
+  --fuente-cuerpo: 'Lato', sans-serif;
+
+  --radio: 8px;
+  --sombra: 0 2px 12px rgba(44,62,80,0.10);
+  --sombra-hover: 0 6px 24px rgba(44,62,80,0.18);
+  --transicion: 0.25s ease;
+}
+
+/* Reset y la base */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* Contenedor */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+  padding: 52px 0 40px;
+  text-align: center;
+  position: relative;
+}
+
+header::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: var(--color-secundario);
+  margin: 18px auto 0;
+  border-radius: 2px;
+}
+
+header h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+header p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.70);
+}
+
+main { padding: 52px 0; }
+
+/* Secciones */
+#seccion-menu,
+#seccion-reservas {
+  margin-bottom: 56px;
+}
+
+#seccion-menu h2,
+#seccion-reservas h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-primario);
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  position: relative;
+}
+
+#seccion-menu h2::after,
+#seccion-reservas h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--color-secundario);
+  border-radius: 2px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-borde);
+  margin: 48px 0;
+}
+
+/* Filtro */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filtro-btn {
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border: 2px solid var(--color-primario);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--color-primario);
+  cursor: pointer;
+  transition: background var(--transicion), color var(--transicion);
+}
+
+.filtro-btn:hover {
+  background: var(--color-primario);
+  color: var(--color-claro);
+}
+
+/* Boton de categoria activa */
+.filtro-btn.activo {
+  background: var(--color-secundario);
+  border-color: var(--color-secundario);
+  color: var(--color-claro);
+}
+
+/* Menu */
+#contenedor-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Cards para los platillos */
+.card-plato {
+  background: var(--color-claro);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+
+.card-plato:hover {
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-3px);
+}
+
+.card-plato .card-categoria {
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-secundario);
+  margin-bottom: 6px;
+}
+
+.card-plato .card-nombre {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  color: var(--color-primario);
+  margin-bottom: 8px;
+}
+
+.card-plato .card-descripcion {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  flex-grow: 1;
+  margin-bottom: 14px;
+}
+
+.card-plato .card-precio {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+  margin-top: auto;
+}
+
+/* Formulario de reserva */
+#form-reserva {
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.campo {
+  margin-bottom: 20px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--color-primario);
+  margin-bottom: 6px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  background: var(--color-claro);
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio);
+  outline: none;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 3px rgba(230,126,34,0.15);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Campo con error */
+.campo input.error-campo,
+.campo select.error-campo,
+.campo textarea.error-campo {
+  border-color: var(--color-error);
+}
+
+/* Mensaje de error */
+.error-campo {
+  display: block;
+  font-size: 0.80rem;
+  color: var(--color-error);
+  margin-top: 5px;
+  min-height: 1em;
+}
+
+/* El boton de envio */
+#btn-enviar {
+  width: 100%;
+  padding: 13px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--color-secundario);
+  color: var(--color-claro);
+  border: none;
+  border-radius: var(--radio);
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background var(--transicion), opacity var(--transicion);
+}
+
+#btn-enviar:hover:not(:disabled) {
+  background: #cf6d17;
+}
+
+#btn-enviar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Esta parte es para la seccion de reserva */
+#seccion-reservas h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  color: var(--color-primario);
+  margin-bottom: 16px;
+}
+
+#contenedor-tabla {
+  overflow-x: auto;
+  border-radius: var(--radio);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra);
+  margin-bottom: 28px;
+}
+
+#contenedor-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--color-claro);
+}
+
+#contenedor-tabla thead {
+  background: var(--color-primario);
+  color: var(--color-claro);
+}
+
+#contenedor-tabla thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Filas de reserva */
+.fila-reserva td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: middle;
+}
+
+.fila-reserva:last-child td {
+  border-bottom: none;
+}
+
+/* El color cambia si son mas de 6 personas */
+.fila-reserva.vip {
+  background-color: var(--color-reserva-vip);
+}
+
+/* Resumen de reservas */
+.resumen-reservas {
+  background: var(--color-primario);
+  color: var(--color-claro);
+  border-radius: var(--radio);
+  padding: 20px 24px;
+  font-size: 0.9rem;
+  max-width: 520px;
+}
+
+.resumen-reservas p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.resumen-reservas p:last-child {
+  margin-bottom: 0;
+}
+
+.resumen-reservas strong {
+  color: var(--color-secundario);
+}
+
+footer {
+  background: var(--color-primario);
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  padding: 22px;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+/* Esto de aca es para el responsive */
+@media (max-width: 600px) {
+  #contenedor-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    gap: 8px;
+  }
+
+  .filtro-btn {
+    font-size: 0.76rem;
+    padding: 7px 14px;
+  }
+
+  #contenedor-tabla thead th,
+  .fila-reserva td {
+    font-size: 0.75rem;
+    padding: 8px 10px;
+  }
+
+  .resumen-reservas {
+    max-width: 100%;
+  }
+}

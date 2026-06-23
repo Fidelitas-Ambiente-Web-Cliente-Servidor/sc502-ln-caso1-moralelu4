@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurante La Bella Tavola</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>La Bella Tavola</h1>
+      <p>Restaurante de cocina internacional</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section id="seccion-menu"> <!-- Menu -->
+        <h2>Nuestro Menu</h2>
+
+        <div class="filtros"> <!-- Aqui van los botones de filtro -->
+          <button class="filtro-btn activo" data-categoria="todos">Todos</button>
+          <button class="filtro-btn" data-categoria="Entrada">Entradas</button>
+          <button class="filtro-btn" data-categoria="Plato Fuerte">Platos Fuertes</button>
+          <button class="filtro-btn" data-categoria="Postre">Postres</button>
+        </div>
+
+        <div id="contenedor-menu"></div> <!-- Contenedor de tarjetas -->
+      </section>
+
+      <hr>
+
+      <section id="seccion-reservas"> <!-- Reservas -->
+        <h2>Reservas</h2>
+
+        <form id="form-reserva" novalidate> <!-- Formulario -->
+          <div class="campo">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" placeholder="Ej: Luis Morales">
+            <span class="error-campo" id="error-nombre"></span>
+          </div>
+
+          <div class="campo">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com">
+            <span class="error-campo" id="error-email"></span>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha de reserva *</label>
+            <input type="date" id="fecha">
+            <span class="error-campo" id="error-fecha"></span>
+          </div>
+
+          <div class="campo">
+            <label for="hora">Hora *</label>
+            <select id="hora">
+              <option value="">Seleccionar hora</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="18:00">18:00</option>
+              <option value="19:00">19:00</option>
+              <option value="20:00">20:00</option>
+            </select>
+            <span class="error-campo" id="error-hora"></span>
+          </div>
+
+          <div class="campo">
+            <label for="personas">Numero de personas * (maximo 20)</label>
+            <input type="number" id="personas" min="1" max="20" placeholder="1">
+            <span class="error-campo" id="error-personas"></span>
+          </div>
+
+          <div class="campo">
+            <label for="comentarios">Comentarios (opcional)</label>
+            <textarea id="comentarios" rows="3" placeholder="Preferencias, alergias, entre otras."></textarea>
+          </div>
+
+          <button type="submit" id="btn-enviar" disabled>Reservar</button>
+          <span class="error-campo" id="error-form"></span>
+        </form>
+
+        <h3>Reservas registradas</h3> <!-- Tabla de reservas -->
+        <div id="contenedor-tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Personas</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
+
+        <div class="resumen-reservas"> <!-- Resumen de reservas -->
+          <p><strong>Total de reservas:</strong> <span id="total-reservas">0</span></p>
+          <p><strong>Total de personas esperadas:</strong> <span id="total-personas">0</span></p>
+          <p><strong>Reserva con mayor número de personas:</strong> <span id="mayor-reserva">Ninguna</span></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>La Bella Tavola - Restaurante</p>
+    </div>
+  </footer>
+</body>
+
+</html>
